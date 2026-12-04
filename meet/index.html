@@ -420,7 +420,9 @@
     if (old) Object.assign(draft, Object.fromEntries(new FormData(old)));
     const card = h('section', { class: 'card' },
       h('p', { class: 'rules' },
-        'One booking at a time, and at most one per week (Mon–Sun). ',
+        KIND === 'guest'
+          ? 'One booking per week (Mon–Sun). '
+          : 'Book as many slots as you need. Visitors from outside IITR: one per week (Mon–Sun). ',
         h('br'),
         'An agenda is required. No drop-ins: please book a slot.'),
 
@@ -807,7 +809,7 @@
     // Learn whether this is the students' link or the guest code (guests always book as outsiders).
     api('/api/access').then((r) => {
       KIND = r.kind;
-      if (KIND === 'guest') { draft.who = 'external'; if (state.view === 'book' && state.start) renderBook(); }
+      if (KIND === 'guest') { draft.who = 'external'; if (state.view === 'book' && (state.data || state.loading)) renderBook(); }
     }).catch(() => {});
   }
 })();
