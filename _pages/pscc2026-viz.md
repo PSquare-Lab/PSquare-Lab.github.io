@@ -3,7 +3,7 @@ layout: page
 title: PSCC 2026 Cluster Map
 permalink: /pscc2026-viz/
 description: An interactive cluster map exploring the accepted papers of PSCC 2026.
-nav: true
+nav: false
 nav_order: 11
 ---
 
